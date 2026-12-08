@@ -1,3 +1,8 @@
+import heroDigitalShieldImg from '../assets/images/hero_digital_shield_1796755979670.jpg';
+import sceneGroupChatImg from '../assets/images/scene_group_chat_1796755979434.jpg';
+import sceneOnlineGameImg from '../assets/images/scene_online_game_1796755981067.jpg';
+import sceneTrustedAdultImg from '../assets/images/scene_trusted_adult_1796755980816.jpg';
+
 export type ChoiceQuality = 'safe' | 'caution' | 'risky';
 
 export interface ChatBubble {
@@ -80,7 +85,7 @@ export const SCENARIOS: CyberScenario[] = [
     platform: 'Sınıf Sohbet Grubu',
     role: 'Tanık',
     duration: '3 dk',
-    image: '/src/assets/images/scene_group_chat_1796755979434.jpg',
+    image: sceneGroupChatImg,
     imageAlt: 'Okul koridorunda birbirine destek olan ortaokul öğrencileri',
     summary:
       'Sınıf grubunda bir arkadaşının habersiz çekilmiş komik görünen bir fotoğrafı paylaşılıyor ve birkaç kişi alaycı mesajlar yazıyor.',
@@ -347,7 +352,7 @@ export const SCENARIOS: CyberScenario[] = [
     platform: 'Oyun İçi Sohbet',
     role: 'Hedef',
     duration: '3 dk',
-    image: '/src/assets/images/scene_online_game_1796755981067.jpg',
+    image: sceneOnlineGameImg,
     imageAlt: 'Bilgisayar başında kulaklıkla oyun oynayan ortaokul öğrencisi',
     summary:
       'Sevdiğin çevrimiçi takım oyununda son raundu kaybettiğiniz için aynı takımdaki bir oyuncu sana küfürlü ve kırıcı mesajlar yazıyor.',
@@ -531,7 +536,7 @@ export const SCENARIOS: CyberScenario[] = [
     platform: 'Sosyal Medya Yorumları',
     role: 'Tanık',
     duration: '3 dk',
-    image: '/src/assets/images/scene_trusted_adult_1796755980816.jpg',
+    image: sceneTrustedAdultImg,
     imageAlt: 'Güvendiği bir yetişkine tableti gösterip konuşan ortaokul öğrencisi',
     summary:
       'Okulundan bir öğrencinin paylaştığı resim çalışmasının altına sahte bir hesaptan "çok çirkin olmuş, yeteneksiz" gibi kırıcı yorumlar yazılıyor.',
@@ -642,7 +647,7 @@ export const SCENARIOS: CyberScenario[] = [
     platform: 'Özel Mesaj (DM)',
     role: 'Hedef',
     duration: '3 dk',
-    image: '/src/assets/images/hero_digital_shield_1796755979670.jpg',
+    image: heroDigitalShieldImg,
     imageAlt: 'Dijital güvenlik kalkanıyla korunan bilgisayar başındaki öğrenci',
     summary:
       'İnternetten yeni tanıştığını söyleyen biri, "Gerçekten güveniyorsan okulunu, ev adresini veya oyun şifreni paylaş, yoksa seni gruptan atarım" diye baskı yapıyor.',
@@ -723,7 +728,7 @@ export const SCENARIOS: CyberScenario[] = [
     platform: 'Sınıf Sohbet Grubu',
     role: 'Empati Perspektifi',
     duration: '3 dk',
-    image: '/src/assets/images/scene_group_chat_1796755979434.jpg',
+    image: sceneGroupChatImg,
     imageAlt: 'Birbirini dinleyen ve empati kuran öğrenciler',
     summary:
       'Bazen farkında olmadan yazdığımız bir söz karşı tarafı incitebilir. Bu senaryoda kendi yazdığın bir mesajın arkadaşında nasıl bir etki bıraktığını deneyimliyorsun.',

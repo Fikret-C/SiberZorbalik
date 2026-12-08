@@ -10,6 +10,7 @@ import {
   HeartHandshake,
   ShieldCheck
 } from 'lucide-react';
+import heroDigitalShieldImg from '../assets/images/hero_digital_shield_1796755979670.jpg';
 import {
   ChatBubble,
   CyberScenario,
@@ -105,7 +106,7 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
         </div>
         <div className="lg:col-span-5 relative min-h-[200px] bg-teal-50">
           <img
-            src="/src/assets/images/hero_digital_shield_1796755979670.jpg"
+            src={heroDigitalShieldImg}
             alt="Bilgisayar başında güvenli dijital öğrenme yapan 6. sınıf öğrencisi"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover lg:h-full"
