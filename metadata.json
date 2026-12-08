@@ -1,0 +1,6 @@
+{
+  "name": "ExcelLab — Uygulamalı Excel Alıştırmaları",
+  "description": "İnteraktif Excel formül alıştırmaları, tek dosya HTML çalışma kağıdı oluşturucu ve GitHub yayınlama aracı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

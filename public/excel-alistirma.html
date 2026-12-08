@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uygulamalı Excel Alıştırma Soruları</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+      font-size: 15px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .exercise-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .exercise-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .exercise-desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .sheet-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 580px;
+    }
+    table.sheet th, table.sheet td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      vertical-align: middle;
+    }
+    table.sheet th {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-align: center;
+    }
+    table.sheet th.row-num {
+      width: 40px;
+      font-family: var(--mono);
+    }
+    table.sheet td.cell-header {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    table.sheet td.num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+    table.sheet td.center {
+      text-align: center;
+    }
+    table.sheet td.target-cell {
+      padding: 0;
+      background: #f0fdf4;
+      position: relative;
+    }
+    .cell-input {
+      width: 100%;
+      min-width: 130px;
+      border: 2px solid transparent;
+      background: transparent;
+      padding: 7px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+    .cell-input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .cell-input.is-correct { background: var(--accent-soft); }
+    .cell-input.is-error { background: var(--danger-soft); }
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .task-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fcfcfd;
+    }
+    .task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .task-ref {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+    .task-status {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-ok { color: var(--accent-dark); }
+    .status-err { color: var(--danger); }
+    .status-warn { color: var(--warn); }
+    .status-idle { color: var(--text-muted); }
+    .task-prompt {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { color: var(--text); background: var(--surface-muted); }
+    .reveal-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-family: var(--mono);
+      word-break: break-word;
+    }
+    .computed-preview {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    @media print {
+      .topbar, .filter-bar, .task-actions { display: none !important; }
+      .exercise-card { break-inside: avoid; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">ExcelLab Çalışma Kağıdı</div>
+      <div class="stats-row">
+        <span id="progressText">0 / 0 Görev Tamamlandı</span>
+        <button class="btn" id="resetAllBtn" type="button">Cevapları Sıfırla</button>
+        <button class="btn btn-primary" onclick="window.print()" type="button">Yazdır / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Uygulamalı Excel Alıştırma Soruları</h1>
+      <p>Formülleri doğrudan hücrelere yazın, anlık doğrulama alın ve Türkçe / İngilizce Excel sözdizimiyle pratik yapın.</p>
+    </section>
+
+    <div class="filter-bar">
+      <div class="tabs" id="levelTabs">
+        <button class="tab active" data-level="Tümü" type="button">Tümü</button>
+        <button class="tab" data-level="Temel" type="button">Temel</button>
+        <button class="tab" data-level="Orta" type="button">Orta</button>
+        <button class="tab" data-level="İleri" type="button">İleri</button>
+        <button class="tab" data-level="Uzman" type="button">Uzman</button>
+      </div>
+    </div>
+
+    <div class="exercise-list" id="exerciseList"></div>
+  </main>
+
+  <script>
+    (function () {
+      const EXERCISES = [{"id":"ex-01-gider","number":1,"title":"Aylık Ofis Gider Raporu","level":"Temel","topic":"Toplama ve Temel İstatistik","functionsUsed":["TOPLA","ORTALAMA","MAKS"],"estimatedMinutes":4,"scenario":"Bir şirketin ilk çeyrek (Ocak–Mart) sabit gider tablosunda eksik kalan satır toplamını, aylık toplamı, ortalamayı ve en yüksek gider kalemini formüllerle tamamlayın.","columns":["A","B","C","D","E"],"rowCount":8,"cells":{"A1":{"value":"Gider Kalemi","isHeader":true},"B1":{"value":"Ocak (₺)","isHeader":true,"align":"right"},"C1":{"value":"Şubat (₺)","isHeader":true,"align":"right"},"D1":{"value":"Mart (₺)","isHeader":true,"align":"right"},"E1":{"value":"3 Aylık Toplam","isHeader":true,"align":"right"},"A2":{"value":"Ofis Kirası"},"B2":{"value":18000,"format":"currency","align":"right"},"C2":{"value":18000,"format":"currency","align":"right"},"D2":{"value":18000,"format":"currency","align":"right"},"A3":{"value":"Elektrik & Su"},"B3":{"value":2450,"format":"currency","align":"right"},"C3":{"value":2800,"format":"currency","align":"right"},"D3":{"value":2150,"format":"currency","align":"right"},"E3":{"value":7400,"format":"currency","align":"right"},"A4":{"value":"İnternet & Hat"},"B4":{"value":1200,"format":"currency","align":"right"},"C4":{"value":1200,"format":"currency","align":"right"},"D4":{"value":1200,"format":"currency","align":"right"},"E4":{"value":3600,"format":"currency","align":"right"},"A5":{"value":"Yemek & Mutfak"},"B5":{"value":5200,"format":"currency","align":"right"},"C5":{"value":5400,"format":"currency","align":"right"},"D5":{"value":5600,"format":"currency","align":"right"},"E5":{"value":16200,"format":"currency","align":"right"},"A6":{"value":"Genel Toplam","isHeader":true},"C6":{"value":27400,"format":"currency","align":"right"},"D6":{"value":26950,"format":"currency","align":"right"},"E6":{"value":81200,"format":"currency","align":"right"},"A7":{"value":"Aylık Ortalama","isHeader":true},"B7":{"value":6712.5,"format":"currency","align":"right"},"D7":{"value":6737.5,"format":"currency","align":"right"},"A8":{"value":"En Yüksek Kalem","isHeader":true},"B8":{"value":18000,"format":"currency","align":"right"},"C8":{"value":18000,"format":"currency","align":"right"}},"tasks":[{"cellRef":"E2","label":"Kira 3 Aylık Toplamı","prompt":"E2 hücresinde Ofis Kirası kaleminin Ocak–Mart toplamını TOPLA (SUM) fonksiyonuyla hesaplayın.","hint":"B2, C2 ve D2 hücrelerini aralık olarak seçin: =TOPLA(B2:D2)","sampleFormulaTr":"=TOPLA(B2:D2)","sampleFormulaEn":"=SUM(B2:D2)","expectedValue":54000,"requireFormula":true},{"cellRef":"B6","label":"Ocak Genel Toplamı","prompt":"B6 hücresinde Ocak ayındaki tüm giderlerin toplamını hesaplayın.","hint":"B2 ile B5 arasındaki değerleri toplayın: =TOPLA(B2:B5)","sampleFormulaTr":"=TOPLA(B2:B5)","sampleFormulaEn":"=SUM(B2:B5)","expectedValue":26850,"requireFormula":true},{"cellRef":"C7","label":"Şubat Ortalaması","prompt":"C7 hücresinde Şubat ayı giderlerinin ortalamasını ORTALAMA (AVERAGE) ile bulun.","hint":"C2:C5 aralığının ortalamasını alın: =ORTALAMA(C2:C5)","sampleFormulaTr":"=ORTALAMA(C2:C5)","sampleFormulaEn":"=AVERAGE(C2:C5)","expectedValue":6850,"requireFormula":true},{"cellRef":"D8","label":"Mart En Yüksek Gider","prompt":"D8 hücresinde Mart ayındaki en yüksek gider tutarını MAKS (MAX) ile bulun.","hint":"D2:D5 aralığındaki maksimum değeri alın: =MAKS(D2:D5)","sampleFormulaTr":"=MAKS(D2:D5)","sampleFormulaEn":"=MAX(D2:D5)","expectedValue":18000,"requireFormula":true}]},{"id":"ex-02-ogrenci","number":2,"title":"Öğrenci Ağırlıklı Not & Durum Değerlendirmesi","level":"Temel","topic":"Aritmetik ve Mantıksal Karar","functionsUsed":["EĞER"],"estimatedMinutes":4,"scenario":"Vize notunun %40’ı ve Final notunun %60’ı alınarak dönem sonu ortalaması hesaplanmaktadır. Ortalaması 60 ve üzerinde olan öğrenciler \"Geçti\", diğerleri \"Kaldı\" olarak işaretlenmelidir.","columns":["A","B","C","D","E"],"rowCount":5,"cells":{"A1":{"value":"Öğrenci Adı","isHeader":true},"B1":{"value":"Vize (%40)","isHeader":true,"align":"right"},"C1":{"value":"Final (%60)","isHeader":true,"align":"right"},"D1":{"value":"Ortalama","isHeader":true,"align":"right"},"E1":{"value":"Durum","isHeader":true,"align":"center"},"A2":{"value":"Ayşe Yılmaz"},"B2":{"value":70,"format":"number","align":"right"},"C2":{"value":85,"format":"number","align":"right"},"A3":{"value":"Mehmet Kaya"},"B3":{"value":45,"format":"number","align":"right"},"C3":{"value":55,"format":"number","align":"right"},"D3":{"value":51,"format":"number","align":"right"},"A4":{"value":"Zeynep Demir"},"B4":{"value":80,"format":"number","align":"right"},"C4":{"value":90,"format":"number","align":"right"},"D4":{"value":86,"format":"number","align":"right"},"E4":{"value":"Geçti","align":"center"},"A5":{"value":"Can Öztürk"},"B5":{"value":55,"format":"number","align":"right"},"C5":{"value":65,"format":"number","align":"right"},"D5":{"value":61,"format":"number","align":"right"},"E5":{"value":"Geçti","align":"center"}},"tasks":[{"cellRef":"D2","label":"Ayşe Yılmaz Ortalaması","prompt":"D2 hücresinde Vizenin %40’ı (0.4) ile Finalin %60’ını (0.6) toplayan formülü yazın.","hint":"Hücre referanslarını katsayılarla çarpıp toplayın: =B2*0.4+C2*0.6","sampleFormulaTr":"=B2*0.4+C2*0.6","sampleFormulaEn":"=B2*0.4+C2*0.6","expectedValue":79,"requireFormula":true},{"cellRef":"E2","label":"Ayşe Yılmaz Başarı Durumu","prompt":"E2 hücresinde D2 ortalaması >= 60 ise \"Geçti\", değilse \"Kaldı\" yazdıran EĞER (IF) formülünü kurun.","hint":"Metin sonuçları çift tırnak içine alın: =EĞER(D2>=60;\"Geçti\";\"Kaldı\")","sampleFormulaTr":"=EĞER(D2>=60;\"Geçti\";\"Kaldı\")","sampleFormulaEn":"=IF(D2>=60,\"Geçti\",\"Kaldı\")","expectedValue":"Geçti","requireFormula":true},{"cellRef":"E3","label":"Mehmet Kaya Başarı Durumu","prompt":"E3 hücresinde D3 ortalaması için aynı geçme/kalma kontrolünü uygulayın.","hint":"D3 >= 60 koşulunu sınayın: =EĞER(D3>=60;\"Geçti\";\"Kaldı\")","sampleFormulaTr":"=EĞER(D3>=60;\"Geçti\";\"Kaldı\")","sampleFormulaEn":"=IF(D3>=60,\"Geçti\",\"Kaldı\")","expectedValue":"Kaldı","requireFormula":true}]},{"id":"ex-03-bolgesel-satis","number":3,"title":"Bölgesel Satış Performans Özeti","level":"Orta","topic":"Koşullu Sayma ve Toplama","functionsUsed":["EĞERSAY","ETOPLA"],"estimatedMinutes":5,"scenario":"Satış ekibinin işlem kayıtları sol tabloda yer alıyor. Sağdaki özet tablo için yalnızca Marmara bölgesine ait işlem adedini, toplam Marmara satışını ve 40.000₺ üzerindeki satış sayısını hesaplayın.","columns":["A","B","C","D","E"],"rowCount":7,"cells":{"A1":{"value":"Temsilci","isHeader":true},"B1":{"value":"Bölge","isHeader":true},"C1":{"value":"Satış (₺)","isHeader":true,"align":"right"},"D1":{"value":"Özet Metrik","isHeader":true},"E1":{"value":"Sonuç","isHeader":true,"align":"right"},"A2":{"value":"Elif Ak"},"B2":{"value":"Marmara"},"C2":{"value":42000,"format":"currency","align":"right"},"D2":{"value":"Marmara İşlem Adedi"},"A3":{"value":"Burak Şen"},"B3":{"value":"Ege"},"C3":{"value":31500,"format":"currency","align":"right"},"D3":{"value":"Marmara Toplam Satış"},"A4":{"value":"Selin Aras"},"B4":{"value":"Marmara"},"C4":{"value":58000,"format":"currency","align":"right"},"D4":{"value":"40.000₺ Üstü Satış Adedi"},"A5":{"value":"Emre Koç"},"B5":{"value":"İç Anadolu"},"C5":{"value":29000,"format":"currency","align":"right"},"A6":{"value":"Deniz Tan"},"B6":{"value":"Ege"},"C6":{"value":49000,"format":"currency","align":"right"},"A7":{"value":"Mert Yıldız"},"B7":{"value":"Marmara"},"C7":{"value":25000,"format":"currency","align":"right"}},"tasks":[{"cellRef":"E2","label":"Marmara İşlem Adedi","prompt":"E2 hücresinde B2:B7 aralığında \"Marmara\" geçen satırların sayısını EĞERSAY (COUNTIF) ile bulun.","hint":"Önce bölge aralığını, sonra ölçütü yazın: =EĞERSAY(B2:B7;\"Marmara\")","sampleFormulaTr":"=EĞERSAY(B2:B7;\"Marmara\")","sampleFormulaEn":"=COUNTIF(B2:B7,\"Marmara\")","expectedValue":3,"requireFormula":true},{"cellRef":"E3","label":"Marmara Toplam Satış","prompt":"E3 hücresinde sadece Marmara bölgesine ait satış tutarlarını ETOPLA (SUMIF) ile toplayın.","hint":"Ölçüt aralığı B2:B7, toplam aralığı C2:C7 olmalı: =ETOPLA(B2:B7;\"Marmara\";C2:C7)","sampleFormulaTr":"=ETOPLA(B2:B7;\"Marmara\";C2:C7)","sampleFormulaEn":"=SUMIF(B2:B7,\"Marmara\",C2:C7)","expectedValue":125000,"requireFormula":true},{"cellRef":"E4","label":"40.000₺ Üstü Satışlar","prompt":"E4 hücresinde 40.000₺ üzerindeki (>) satışların adedini EĞERSAY ile sayın.","hint":"Karşılaştırma ölçütünü tırnak içinde yazın: =EĞERSAY(C2:C7;\">40000\")","sampleFormulaTr":"=EĞERSAY(C2:C7;\">40000\")","sampleFormulaEn":"=COUNTIF(C2:C7,\">40000\")","expectedValue":3,"requireFormula":true}]},{"id":"ex-04-metin","number":4,"title":"Kurumsal E-Posta & Departman Kodu Üretimi","level":"Orta","topic":"Metin Birleştirme ve Biçimlendirme","functionsUsed":["BİRLEŞTİR","BÜYÜKHARF","SOLDAN"],"estimatedMinutes":5,"scenario":"Yeni işe başlayan personel için standart kurumsal e-posta adresi (`ad.soyad@sirket.com`) ve departmanın ilk 3 harfinden oluşan büyük harfli kısa birim kodu üretin.","columns":["A","B","C","D","E"],"rowCount":4,"cells":{"A1":{"value":"Ad","isHeader":true},"B1":{"value":"Soyad","isHeader":true},"C1":{"value":"Departman","isHeader":true},"D1":{"value":"Kurumsal E-Posta","isHeader":true},"E1":{"value":"Birim Kodu","isHeader":true,"align":"center"},"A2":{"value":"ahmet"},"B2":{"value":"celik"},"C2":{"value":"Pazarlama"},"A3":{"value":"derya"},"B3":{"value":"yalcin"},"C3":{"value":"Lojistik"},"D3":{"value":"derya.yalcin@sirket.com"},"E3":{"value":"LOJ","align":"center"},"A4":{"value":"murat"},"B4":{"value":"demir"},"C4":{"value":"Yazilim"},"D4":{"value":"murat.demir@sirket.com"},"E4":{"value":"YAZ","align":"center"}},"tasks":[{"cellRef":"D2","label":"Ahmet Çelik E-Posta","prompt":"D2 hücresinde ad, nokta, soyad ve \"@sirket.com\" metnini BİRLEŞTİR (CONCAT) ile birleştirin.","hint":"Parçaları sırayla birleştirin: =BİRLEŞTİR(A2;\".\";B2;\"@sirket.com\")","sampleFormulaTr":"=BİRLEŞTİR(A2;\".\";B2;\"@sirket.com\")","sampleFormulaEn":"=CONCAT(A2,\".\",B2,\"@sirket.com\")","expectedValue":"ahmet.celik@sirket.com","requireFormula":true},{"cellRef":"E2","label":"Pazarlama Birim Kodu","prompt":"E2 hücresinde C2 departman adının ilk 3 harfini SOLDAN ile alıp BÜYÜKHARF ile büyütün.","hint":"İki fonksiyonu iç içe kullanın: =BÜYÜKHARF(SOLDAN(C2;3))","sampleFormulaTr":"=BÜYÜKHARF(SOLDAN(C2;3))","sampleFormulaEn":"=UPPER(LEFT(C2,3))","expectedValue":"PAZ","requireFormula":true}]},{"id":"ex-05-eticaret","number":5,"title":"E-Ticaret Kargo & Kampanya Kural Motoru","level":"Orta","topic":"Çoklu Mantıksal Koşullar","functionsUsed":["EĞER","VE","VEYA"],"estimatedMinutes":6,"scenario":"Kargo ücreti: Üyelik \"Premium\" VEYA sepet tutarı 1000₺ ve üzerindeyse \"Ücretsiz\", aksi durumda \"50 TL\" olur. Kampanya indirimi: Üyelik \"Premium\" VE sepet tutarı 500₺ ve üzerindeyse sepetin %15’i (0.15) kadar indirim uygulanır, yoksa 0 olur.","columns":["A","B","C","D","E"],"rowCount":4,"cells":{"A1":{"value":"Sipariş No","isHeader":true},"B1":{"value":"Üyelik","isHeader":true},"C1":{"value":"Sepet (₺)","isHeader":true,"align":"right"},"D1":{"value":"Kargo Durumu","isHeader":true,"align":"center"},"E1":{"value":"Kampanya İndirimi (₺)","isHeader":true,"align":"right"},"A2":{"value":"SP-101"},"B2":{"value":"Premium"},"C2":{"value":650,"format":"currency","align":"right"},"A3":{"value":"SP-102"},"B3":{"value":"Standart"},"C3":{"value":850,"format":"currency","align":"right"},"E3":{"value":0,"format":"currency","align":"right"},"A4":{"value":"SP-103"},"B4":{"value":"Standart"},"C4":{"value":1250,"format":"currency","align":"right"},"D4":{"value":"Ücretsiz","align":"center"},"E4":{"value":0,"format":"currency","align":"right"}},"tasks":[{"cellRef":"D2","label":"SP-101 Kargo Durumu","prompt":"D2 hücresinde Üyelik=\"Premium\" VEYA Sepet>=1000 ise \"Ücretsiz\", değilse \"50 TL\" yazdırın.","hint":"EĞER içinde VEYA kullanın: =EĞER(VEYA(B2=\"Premium\";C2>=1000);\"Ücretsiz\";\"50 TL\")","sampleFormulaTr":"=EĞER(VEYA(B2=\"Premium\";C2>=1000);\"Ücretsiz\";\"50 TL\")","sampleFormulaEn":"=IF(OR(B2=\"Premium\",C2>=1000),\"Ücretsiz\",\"50 TL\")","expectedValue":"Ücretsiz","requireFormula":true},{"cellRef":"E2","label":"SP-101 Kampanya İndirimi","prompt":"E2 hücresinde Üyelik=\"Premium\" VE Sepet>=500 ise C2*0.15, değilse 0 hesaplayın.","hint":"EĞER içinde VE kullanın: =EĞER(VE(B2=\"Premium\";C2>=500);C2*0.15;0)","sampleFormulaTr":"=EĞER(VE(B2=\"Premium\";C2>=500);C2*0.15;0)","sampleFormulaEn":"=IF(AND(B2=\"Premium\",C2>=500),C2*0.15,0)","expectedValue":97.5,"requireFormula":true},{"cellRef":"D3","label":"SP-102 Kargo Durumu","prompt":"D3 hücresinde SP-102 siparişi için aynı kargo kuralını uygulayın.","hint":"3. satır hücrelerini referans alın: =EĞER(VEYA(B3=\"Premium\";C3>=1000);\"Ücretsiz\";\"50 TL\")","sampleFormulaTr":"=EĞER(VEYA(B3=\"Premium\";C3>=1000);\"Ücretsiz\";\"50 TL\")","sampleFormulaEn":"=IF(OR(B3=\"Premium\",C3>=1000),\"Ücretsiz\",\"50 TL\")","expectedValue":"50 TL","requireFormula":true}]},{"id":"ex-06-duseyara","number":6,"title":"Ürün Kodu ile Fiyat & İsim Eşleştirme","level":"İleri","topic":"Dikey Tablo Arama","functionsUsed":["DÜŞEYARA"],"estimatedMinutes":5,"scenario":"Soldaki ürün kataloğunu (`A2:C5`) kullanarak sağdaki sorgu kodlarına ait birim fiyatı ve ürün adını `DÜŞEYARA` (VLOOKUP) ile tam eşleşme (`0` veya `YANLIŞ`) modunda getirin.","columns":["A","B","C","D","E"],"rowCount":5,"cells":{"A1":{"value":"Ürün Kodu","isHeader":true},"B1":{"value":"Ürün Adı","isHeader":true},"C1":{"value":"Birim Fiyat (₺)","isHeader":true,"align":"right"},"D1":{"value":"Sorgu Kodu","isHeader":true},"E1":{"value":"Getirilen Bilgi","isHeader":true},"A2":{"value":"URN-01"},"B2":{"value":"Kablosuz Klavye"},"C2":{"value":1450,"format":"currency","align":"right"},"D2":{"value":"URN-03"},"A3":{"value":"URN-02"},"B3":{"value":"Ergonomik Fare"},"C3":{"value":890,"format":"currency","align":"right"},"D3":{"value":"URN-04"},"A4":{"value":"URN-03"},"B4":{"value":"27 inç Monitör"},"C4":{"value":3200,"format":"currency","align":"right"},"A5":{"value":"URN-04"},"B5":{"value":"USB-C Hub"},"C5":{"value":640,"format":"currency","align":"right"}},"tasks":[{"cellRef":"E2","label":"URN-03 Birim Fiyatı","prompt":"E2 hücresinde D2 kodunun Birim Fiyatını (3. sütun) A2:C5 tablosundan DÜŞEYARA ile getirin.","hint":"Tam eşleşme için 4. parametreye 0 yazın: =DÜŞEYARA(D2;A2:C5;3;0)","sampleFormulaTr":"=DÜŞEYARA(D2;A2:C5;3;0)","sampleFormulaEn":"=VLOOKUP(D2,A2:C5,3,0)","expectedValue":3200,"requireFormula":true},{"cellRef":"E3","label":"URN-04 Ürün Adı","prompt":"E3 hücresinde D3 kodunun Ürün Adını (2. sütun) A2:C5 tablosundan DÜŞEYARA ile getirin.","hint":"Sütun indis sayısı 2 olmalı: =DÜŞEYARA(D3;A2:C5;2;0)","sampleFormulaTr":"=DÜŞEYARA(D3;A2:C5;2;0)","sampleFormulaEn":"=VLOOKUP(D3,A2:C5,2,0)","expectedValue":"USB-C Hub","requireFormula":true}]},{"id":"ex-07-coketopla","number":7,"title":"Çok Kriterli Departman Bütçe Analizi","level":"İleri","topic":"Çok Koşullu Toplama & Sayma","functionsUsed":["ÇOKETOPLA","ÇOKEĞERSAY"],"estimatedMinutes":6,"scenario":"Harcama talepleri tablosunda hem departmana hem çeyreğe hem de onay durumuna göre filtreleme yaparak yönetici özetindeki iki soruyu yanıtlayın.","columns":["A","B","C","D","E","F"],"rowCount":6,"cells":{"A1":{"value":"Departman","isHeader":true},"B1":{"value":"Çeyrek","isHeader":true,"align":"center"},"C1":{"value":"Durum","isHeader":true},"D1":{"value":"Tutar (₺)","isHeader":true,"align":"right"},"E1":{"value":"Yönetici Sorusu","isHeader":true},"F1":{"value":"Cevap","isHeader":true,"align":"right"},"A2":{"value":"Yazılım"},"B2":{"value":"Q1","align":"center"},"C2":{"value":"Onaylı"},"D2":{"value":35000,"format":"currency","align":"right"},"E2":{"value":"Yazılım + Onaylı Toplam"},"A3":{"value":"Pazarlama"},"B3":{"value":"Q1","align":"center"},"C3":{"value":"Onaylı"},"D3":{"value":18000,"format":"currency","align":"right"},"E3":{"value":"Q1 + Onaylı Kayıt Sayısı"},"A4":{"value":"Yazılım"},"B4":{"value":"Q2","align":"center"},"C4":{"value":"Beklemede"},"D4":{"value":22000,"format":"currency","align":"right"},"A5":{"value":"Yazılım"},"B5":{"value":"Q2","align":"center"},"C5":{"value":"Onaylı"},"D5":{"value":25000,"format":"currency","align":"right"},"A6":{"value":"Pazarlama"},"B6":{"value":"Q2","align":"center"},"C6":{"value":"Onaylı"},"D6":{"value":14000,"format":"currency","align":"right"}},"tasks":[{"cellRef":"F2","label":"Yazılım Onaylı Harcama Toplamı","prompt":"F2 hücresinde Departmanı \"Yazılım\" VE Durumu \"Onaylı\" olan tutarları ÇOKETOPLA (SUMIFS) ile toplayın.","hint":"ÇOKETOPLA ilk parametrede toplam aralığını alır: =ÇOKETOPLA(D2:D6;A2:A6;\"Yazılım\";C2:C6;\"Onaylı\")","sampleFormulaTr":"=ÇOKETOPLA(D2:D6;A2:A6;\"Yazılım\";C2:C6;\"Onaylı\")","sampleFormulaEn":"=SUMIFS(D2:D6,A2:A6,\"Yazılım\",C2:C6,\"Onaylı\")","expectedValue":60000,"requireFormula":true},{"cellRef":"F3","label":"Q1 Onaylı Kayıt Sayısı","prompt":"F3 hücresinde Çeyreği \"Q1\" VE Durumu \"Onaylı\" olan kayıtların adedini ÇOKEĞERSAY (COUNTIFS) ile bulun.","hint":"Aralık ve ölçüt çiftlerini peş peşe yazın: =ÇOKEĞERSAY(B2:B6;\"Q1\";C2:C6;\"Onaylı\")","sampleFormulaTr":"=ÇOKEĞERSAY(B2:B6;\"Q1\";C2:C6;\"Onaylı\")","sampleFormulaEn":"=COUNTIFS(B2:B6,\"Q1\",C2:C6,\"Onaylı\")","expectedValue":2,"requireFormula":true}]},{"id":"ex-08-sabitleme","number":8,"title":"Mutlak Hücre Sabitleme ($) ile KDV Hesabı","level":"Temel","topic":"Sabit Referans Kullanımı","functionsUsed":["$F$2"],"estimatedMinutes":4,"scenario":"Hizmet bedellerine F2 hücresindeki %20 (0.20) KDV oranını uygulayın. Formülün aşağı doğru kopyalandığında bozulmaması için KDV hücresini `$F$2` şeklinde mutlak referansla sabitleyin.","columns":["A","B","C","D","E","F"],"rowCount":4,"cells":{"A1":{"value":"Hizmet Kalemi","isHeader":true},"B1":{"value":"Matrah (₺)","isHeader":true,"align":"right"},"C1":{"value":"KDV Tutarı (₺)","isHeader":true,"align":"right"},"D1":{"value":"Genel Toplam (₺)","isHeader":true,"align":"right"},"E1":{"value":"Parametre","isHeader":true},"F1":{"value":"Değer","isHeader":true,"align":"right"},"A2":{"value":"Web Tasarım"},"B2":{"value":15000,"format":"currency","align":"right"},"E2":{"value":"KDV Oranı"},"F2":{"value":0.2,"format":"percent","align":"right"},"A3":{"value":"SEO Danışmanlık"},"B3":{"value":8000,"format":"currency","align":"right"},"D3":{"value":9600,"format":"currency","align":"right"},"A4":{"value":"Bakım Paketi"},"B4":{"value":4500,"format":"currency","align":"right"},"C4":{"value":900,"format":"currency","align":"right"},"D4":{"value":5400,"format":"currency","align":"right"}},"tasks":[{"cellRef":"C2","label":"Web Tasarım KDV Tutarı","prompt":"C2 hücresinde B2 matrahını $F$2 mutlak referansıyla çarparak KDV tutarını bulun.","hint":"Satır ve sütunu sabitlemek için $ işareti ekleyin: =B2*$F$2","sampleFormulaTr":"=B2*$F$2","sampleFormulaEn":"=B2*$F$2","expectedValue":3000,"requireFormula":true,"requireAbsoluteRef":true},{"cellRef":"D2","label":"Web Tasarım Genel Toplam","prompt":"D2 hücresinde Matrah (B2) ile KDV Tutarını (C2) toplayın.","hint":"Basit toplama formülü yazın: =B2+C2","sampleFormulaTr":"=B2+C2","sampleFormulaEn":"=B2+C2","expectedValue":18000,"requireFormula":true},{"cellRef":"C3","label":"SEO Danışmanlık KDV Tutarı","prompt":"C3 hücresinde B3 matrahını $F$2 mutlak referansıyla çarparak KDV tutarını hesaplayın.","hint":"Yine $F$2 sabit hücresini kullanın: =B3*$F$2","sampleFormulaTr":"=B3*$F$2","sampleFormulaEn":"=B3*$F$2","expectedValue":1600,"requireFormula":true,"requireAbsoluteRef":true}]},{"id":"ex-09-karlilik","number":9,"title":"Kârlılık Marjı & Sıfıra Bölme Koruması","level":"İleri","topic":"Yuvarlama ve Hata Yönetimi","functionsUsed":["YUVARLA","EĞERHATA"],"estimatedMinutes":5,"scenario":"Ürün kârlılık tablosunda Net Kârı hesaplayın, Kâr Marjını (`Net Kâr / Satış`) 2 ondalık basamağa yuvarlayın ve henüz satışı olmayan (`0`) ürünlerde çıkacak `#SAYI/0!` hatasını `EĞERHATA` ile `0` yapın.","columns":["A","B","C","D","E"],"rowCount":4,"cells":{"A1":{"value":"Ürün","isHeader":true},"B1":{"value":"Maliyet (₺)","isHeader":true,"align":"right"},"C1":{"value":"Satış (₺)","isHeader":true,"align":"right"},"D1":{"value":"Net Kâr (₺)","isHeader":true,"align":"right"},"E1":{"value":"Kâr Marjı","isHeader":true,"align":"right"},"A2":{"value":"Model A"},"B2":{"value":1200,"format":"currency","align":"right"},"C2":{"value":1800,"format":"currency","align":"right"},"A3":{"value":"Model B"},"B3":{"value":950,"format":"currency","align":"right"},"C3":{"value":1100,"format":"currency","align":"right"},"D3":{"value":150,"format":"currency","align":"right"},"E3":{"value":0.14,"format":"number","align":"right"},"A4":{"value":"Model C"},"B4":{"value":2100,"format":"currency","align":"right"},"C4":{"value":0,"format":"currency","align":"right"},"D4":{"value":0,"format":"currency","align":"right"}},"tasks":[{"cellRef":"D2","label":"Model A Net Kârı","prompt":"D2 hücresinde Satış (C2) eksi Maliyet (B2) farkını hesaplayın.","hint":"Çıkarma formülü: =C2-B2","sampleFormulaTr":"=C2-B2","sampleFormulaEn":"=C2-B2","expectedValue":600,"requireFormula":true},{"cellRef":"E2","label":"Model A Yuvarlanmış Marj","prompt":"E2 hücresinde D2/C2 oranını YUVARLA (ROUND) fonksiyonu ile 2 ondalık basamağa yuvarlayın.","hint":"İkinci argüman olarak 2 yazın: =YUVARLA(D2/C2;2)","sampleFormulaTr":"=YUVARLA(D2/C2;2)","sampleFormulaEn":"=ROUND(D2/C2,2)","expectedValue":0.33,"tolerance":0.001,"requireFormula":true},{"cellRef":"E4","label":"Model C Hata Korumalı Marj","prompt":"E4 hücresinde D4/C4 bölme işlemini EĞERHATA (IFERROR) içine alarak hata durumunda 0 döndürün.","hint":"Sıfıra bölünme hatasını yakalayın: =EĞERHATA(D4/C4;0)","sampleFormulaTr":"=EĞERHATA(D4/C4;0)","sampleFormulaEn":"=IFERROR(D4/C4,0)","expectedValue":0,"requireFormula":true}]},{"id":"ex-10-caprazara","number":10,"title":"İK Personel Sicil Kartı — Modern Arama","level":"Uzman","topic":"Dinamik Arama (XLOOKUP / INDEX-MATCH)","functionsUsed":["ÇAPRAZARA","İNDİS","KAÇINCI"],"estimatedMinutes":6,"scenario":"Sicil numarasına göre personelin adını ve maaşını getiren modern bir İK sorgu kartı oluşturun. Hem `ÇAPRAZARA` (XLOOKUP) hem de `İNDİS`/`KAÇINCI` (INDEX/MATCH) çözümleri kabul edilir.","columns":["A","B","C","D","E","F"],"rowCount":5,"cells":{"A1":{"value":"Sicil No","isHeader":true,"align":"center"},"B1":{"value":"Personel","isHeader":true},"C1":{"value":"Unvan","isHeader":true},"D1":{"value":"Maaş (₺)","isHeader":true,"align":"right"},"E1":{"value":"Aranan Sicil","isHeader":true,"align":"center"},"F1":{"value":"Getirilen Bilgi","isHeader":true},"A2":{"value":1042,"align":"center"},"B2":{"value":"Kerem Aydın"},"C2":{"value":"Kıdemli Analist"},"D2":{"value":64000,"format":"currency","align":"right"},"E2":{"value":1058,"align":"center"},"A3":{"value":1049,"align":"center"},"B3":{"value":"Buse Karahan"},"C3":{"value":"Ürün Yöneticisi"},"D3":{"value":72000,"format":"currency","align":"right"},"E3":{"value":1063,"align":"center"},"A4":{"value":1058,"align":"center"},"B4":{"value":"Selma Kurt"},"C4":{"value":"Veri Mühendisi"},"D4":{"value":69000,"format":"currency","align":"right"},"A5":{"value":1063,"align":"center"},"B5":{"value":"Ozan Tekin"},"C5":{"value":"İK Uzmanı"},"D5":{"value":58500,"format":"currency","align":"right"}},"tasks":[{"cellRef":"F2","label":"1058 Sicilli Personel Adı","prompt":"F2 hücresinde E2 sicil numarasına karşılık gelen Personel adını ÇAPRAZARA (XLOOKUP) ile getirin.","hint":"Aranan E2, arama sütunu A2:A5, dönüş sütunu B2:B5: =ÇAPRAZARA(E2;A2:A5;B2:B5)","sampleFormulaTr":"=ÇAPRAZARA(E2;A2:A5;B2:B5)","sampleFormulaEn":"=XLOOKUP(E2,A2:A5,B2:B5)","expectedValue":"Selma Kurt","requireFormula":true},{"cellRef":"F3","label":"1063 Sicilli Personel Maaşı","prompt":"F3 hücresinde E3 sicil numarasına karşılık gelen Maaş tutarını ÇAPRAZARA (XLOOKUP) ile getirin.","hint":"Dönüş sütunu olarak D2:D5 aralığını seçin: =ÇAPRAZARA(E3;A2:A5;D2:D5)","sampleFormulaTr":"=ÇAPRAZARA(E3;A2:A5;D2:D5)","sampleFormulaEn":"=XLOOKUP(E3,A2:A5,D2:D5)","expectedValue":58500,"requireFormula":true}]}];
+      const INCLUDE_SOLUTIONS = true;
+      const STORAGE_KEY = 'excellab_standalone_answers_v1';
+
+      const ALIASES = {
+        TOPLA:'SUM', SUM:'SUM', ORTALAMA:'AVERAGE', AVERAGE:'AVERAGE',
+        MAKS:'MAX', MAX:'MAX', 'MİN':'MIN', MIN:'MIN',
+        YUVARLA:'ROUND', ROUND:'ROUND', TAMSAYI:'INT', INT:'INT',
+        MUTLAK:'ABS', ABS:'ABS', 'BAĞ_DEĞ_SAY':'COUNT', COUNT:'COUNT',
+        'BAĞ_DEĞ_DOLU_SAY':'COUNTA', COUNTA:'COUNTA',
+        'EĞER':'IF', IF:'IF', VE:'AND', AND:'AND', VEYA:'OR', OR:'OR',
+        'DEĞİL':'NOT', NOT:'NOT', 'EĞERHATA':'IFERROR', IFERROR:'IFERROR',
+        'EĞERSAY':'COUNTIF', COUNTIF:'COUNTIF', ETOPLA:'SUMIF', SUMIF:'SUMIF',
+        'ÇOKETOPLA':'SUMIFS', SUMIFS:'SUMIFS', 'ÇOKEĞERSAY':'COUNTIFS', COUNTIFS:'COUNTIFS',
+        'DÜŞEYARA':'VLOOKUP', VLOOKUP:'VLOOKUP', 'ÇAPRAZARA':'XLOOKUP', XLOOKUP:'XLOOKUP',
+        'İNDİS':'INDEX', INDEX:'INDEX', 'KAÇINCI':'MATCH', MATCH:'MATCH',
+        'BİRLEŞTİR':'CONCAT', CONCAT:'CONCAT', CONCATENATE:'CONCAT',
+        'BÜYÜKHARF':'UPPER', UPPER:'UPPER', 'KÜÇÜKHARF':'LOWER', LOWER:'LOWER',
+        UZUNLUK:'LEN', LEN:'LEN', SOLDAN:'LEFT', LEFT:'LEFT',
+        'SAĞDAN':'RIGHT', RIGHT:'RIGHT', KIRP:'TRIM', TRIM:'TRIM'
+      };
+
+      let savedAnswers = {};
+      try {
+        savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) { savedAnswers = {}; }
+
+      function saveAnswers() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAnswers)); } catch (e) {}
+      }
+
+      function colToIndex(c) {
+        let r = 0;
+        for (let i = 0; i < c.length; i++) r = r * 26 + (c.charCodeAt(i) - 64);
+        return r;
+      }
+      function indexToCol(n) {
+        let s = '';
+        while (n > 0) {
+          const rem = (n - 1) % 26;
+          s = String.fromCharCode(65 + rem) + s;
+          n = Math.floor((n - 1) / 26);
+        }
+        return s;
+      }
+      function parseRef(ref) {
+        const m = String(ref).trim().toUpperCase().match(/^\$?([A-Z]{1,3})\$?(\d+)$/);
+        return m ? { col: colToIndex(m[1]), row: parseInt(m[2], 10), clean: m[1] + m[2] } : null;
+      }
+      function expandRange(str) {
+        const p = str.split(':');
+        if (p.length !== 2) return [];
+        const a = parseRef(p[0]), b = parseRef(p[1]);
+        if (!a || !b) return [];
+        const out = [];
+        for (let r = Math.min(a.row, b.row); r <= Math.max(a.row, b.row); r++) {
+          for (let c = Math.min(a.col, b.col); c <= Math.max(a.col, b.col); c++) {
+            out.push(indexToCol(c) + r);
+          }
+        }
+        return out;
+      }
+      function isNum(v) {
+        if (typeof v === 'number') return !isNaN(v);
+        if (typeof v === 'string' && v.trim() !== '') return !isNaN(Number(v.trim().replace(',', '.')));
+        return false;
+      }
+      function toNum(v) {
+        if (typeof v === 'number') return v;
+        if (typeof v === 'boolean') return v ? 1 : 0;
+        if (typeof v === 'string') {
+          const t = v.trim();
+          if (t === '') return 0;
+          const n = Number(t.replace(',', '.'));
+          if (!isNaN(n)) return n;
+        }
+        throw { code: '#DEĞER!' };
+      }
+      function matchesCrit(val, critRaw) {
+        const crit = String(critRaw ?? '').trim();
+        const m = crit.match(/^(>=|<=|<>|>|<|=)(.*)$/);
+        if (m) {
+          const op = m[1], rhs = m[2].trim();
+          const rn = Number(rhs.replace(',', '.'));
+          if (!isNaN(rn) && rhs !== '' && isNum(val)) {
+            const ln = toNum(val);
+            if (op === '>') return ln > rn;
+            if (op === '<') return ln < rn;
+            if (op === '>=') return ln >= rn;
+            if (op === '<=') return ln <= rn;
+            if (op === '<>') return ln !== rn;
+            if (op === '=') return ln === rn;
+          }
+          const ls = String(val ?? '').toLowerCase(), rs = rhs.toLowerCase();
+          return op === '=' ? ls === rs : op === '<>' ? ls !== rs : false;
+        }
+        if (isNum(val) && isNum(crit)) return toNum(val) === toNum(crit);
+        return String(val ?? '').trim().toLowerCase() === crit.toLowerCase();
+      }
+      function tokenize(expr) {
+        const tokens = [];
+        let i = 0;
+        const semi = expr.includes(';');
+        while (i < expr.length) {
+          const ch = expr[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (ch === '"') {
+            let s = ''; i++;
+            while (i < expr.length && expr[i] !== '"') { s += expr[i++]; }
+            i++; tokens.push({ t: 'STR', v: s }); continue;
+          }
+          if (ch === '(' || ch === ')' || ch === ';') {
+            tokens.push({ t: ch === '(' ? 'LP' : ch === ')' ? 'RP' : 'SEP', v: ch });
+            i++; continue;
+          }
+          if (ch === ',') {
+            if (semi && tokens.length && tokens[tokens.length - 1].t === 'NUM' && /\d/.test(expr[i + 1] || '')) {
+              tokens[tokens.length - 1].v += '.';
+              i++;
+              while (i < expr.length && /\d/.test(expr[i])) tokens[tokens.length - 1].v += expr[i++];
+              continue;
+            }
+            tokens.push({ t: 'SEP', v: ',' }); i++; continue;
+          }
+          const two = expr.slice(i, i + 2);
+          if (two === '<=' || two === '>=' || two === '<>') { tokens.push({ t: 'OP', v: two }); i += 2; continue; }
+          if ('+-*/^=&<>%'.includes(ch)) { tokens.push({ t: 'OP', v: ch }); i++; continue; }
+          if (/\d/.test(ch) || (ch === '.' && /\d/.test(expr[i + 1] || ''))) {
+            let n = '';
+            while (i < expr.length && (/\d/.test(expr[i]) || expr[i] === '.')) n += expr[i++];
+            if (expr[i] === ',' && semi && /\d/.test(expr[i + 1] || '')) {
+              n += '.'; i++;
+              while (i < expr.length && /\d/.test(expr[i])) n += expr[i++];
+            }
+            tokens.push({ t: 'NUM', v: n }); continue;
+          }
+          if (/[$A-Za-zÇĞIİÖŞÜçğıöşü_]/.test(ch)) {
+            let id = '';
+            while (i < expr.length && /[$A-Za-z0-9ÇĞIİÖŞÜçğıöşü_.:]/.test(expr[i])) id += expr[i++];
+            if (id.includes(':')) tokens.push({ t: 'RNG', v: id });
+            else if (parseRef(id)) tokens.push({ t: 'CELL', v: id });
+            else {
+              const u = id.toLocaleUpperCase('tr-TR');
+              if (u === 'DOĞRU' || u === 'TRUE') tokens.push({ t: 'BOOL', v: true });
+              else if (u === 'YANLIŞ' || u === 'FALSE') tokens.push({ t: 'BOOL', v: false });
+              else tokens.push({ t: 'ID', v: id });
+            }
+            continue;
+          }
+          throw { code: '#DEĞER!' };
+        }
+        return tokens;
+      }
+
+      function evalFormula(raw, getCell) {
+        const s = String(raw || '').trim();
+        if (!s.startsWith('=')) {
+          if (s !== '' && !isNaN(Number(s.replace(',', '.')))) return Number(s.replace(',', '.'));
+          return s;
+        }
+        const expr = s.slice(1).trim();
+        if (!expr) return '';
+        const tokens = tokenize(expr);
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const next = () => tokens[pos++];
+        const valOf = (a) => a.k === 'rng' ? (a.refs.length ? getCell(a.refs[0]) : '') : a.v;
+        const expand = (args) => {
+          const out = [];
+          for (const a of args) {
+            if (a.k === 'rng') a.refs.forEach(r => out.push(getCell(r)));
+            else out.push(a.v);
+          }
+          return out;
+        };
+        function skipArg() {
+          let d = 0;
+          while (pos < tokens.length) {
+            const t = tokens[pos];
+            if (t.t === 'LP') d++;
+            else if (t.t === 'RP') { if (d === 0) return; d--; }
+            else if (t.t === 'SEP' && d === 0) return;
+            pos++;
+          }
+        }
+        function pCmp() {
+          let l = pCat();
+          while (peek()?.t === 'OP' && ['=','<>','<','>','<=','>='].includes(peek().v)) {
+            const op = next().v, r = pCat();
+            const lv = valOf(l), rv = valOf(r);
+            let res = false;
+            if (isNum(lv) && isNum(rv)) {
+              const ln = toNum(lv), rn = toNum(rv);
+              res = op === '=' ? ln === rn : op === '<>' ? ln !== rn : op === '<' ? ln < rn : op === '>' ? ln > rn : op === '<=' ? ln <= rn : ln >= rn;
+            } else {
+              const ls = String(lv ?? '').toLowerCase(), rs = String(rv ?? '').toLowerCase();
+              res = op === '=' ? ls === rs : op === '<>' ? ls !== rs : op === '<' ? ls < rs : op === '>' ? ls > rs : op === '<=' ? ls <= rs : ls >= rs;
+            }
+            l = { k: 'val', v: res };
+          }
+          return l;
+        }
+        function pCat() {
+          let l = pAdd();
+          while (peek()?.t === 'OP' && peek().v === '&') {
+            next(); const r = pAdd();
+            l = { k: 'val', v: String(valOf(l) ?? '') + String(valOf(r) ?? '') };
+          }
+          return l;
+        }
+        function pAdd() {
+          let l = pMul();
+          while (peek()?.t === 'OP' && (peek().v === '+' || peek().v === '-')) {
+            const op = next().v, r = pMul();
+            l = { k: 'val', v: op === '+' ? toNum(valOf(l)) + toNum(valOf(r)) : toNum(valOf(l)) - toNum(valOf(r)) };
+          }
+          return l;
+        }
+        function pMul() {
+          let l = pPow();
+          while (peek()?.t === 'OP' && (peek().v === '*' || peek().v === '/')) {
+            const op = next().v, r = pPow();
+            const ln = toNum(valOf(l)), rn = toNum(valOf(r));
+            if (op === '/' && rn === 0) throw { code: '#SAYI/0!' };
+            l = { k: 'val', v: op === '*' ? ln * rn : ln / rn };
+          }
+          return l;
+        }
+        function pPow() {
+          let l = pUn();
+          while (peek()?.t === 'OP' && peek().v === '^') { next(); l = { k: 'val', v: Math.pow(toNum(valOf(l)), toNum(valOf(pUn()))) }; }
+          return l;
+        }
+        function pUn() {
+          if (peek()?.t === 'OP' && (peek().v === '-' || peek().v === '+')) {
+            const op = next().v, n = toNum(valOf(pUn()));
+            return { k: 'val', v: op === '-' ? -n : n };
+          }
+          let v = pPri();
+          while (peek()?.t === 'OP' && peek().v === '%') { next(); v = { k: 'val', v: toNum(valOf(v)) / 100 }; }
+          return v;
+        }
+        function callFn(name) {
+          const fn = ALIASES[name.toLocaleUpperCase('tr-TR')] || ALIASES[name.toUpperCase()];
+          if (!fn) throw { code: '#AD?' };
+          if (fn === 'IF') {
+            const cond = Boolean(valOf(pCmp()));
+            if (peek()?.t === 'SEP') next();
+            let res = { k: 'val', v: false };
+            if (cond) {
+              res = pCmp();
+              if (peek()?.t === 'SEP') { next(); skipArg(); }
+            } else {
+              skipArg();
+              if (peek()?.t === 'SEP') { next(); res = pCmp(); }
+            }
+            if (peek()?.t !== 'RP') throw { code: '#DEĞER!' };
+            next(); return res;
+          }
+          if (fn === 'IFERROR') {
+            const saved = pos; let res;
+            try {
+              res = pCmp();
+              if (peek()?.t === 'SEP') { next(); skipArg(); }
+            } catch (e) {
+              pos = saved; skipArg();
+              if (peek()?.t === 'SEP') { next(); res = pCmp(); }
+              else res = { k: 'val', v: '' };
+            }
+            if (peek()?.t !== 'RP') throw { code: '#DEĞER!' };
+            next(); return res;
+          }
+          const args = [];
+          if (peek()?.t !== 'RP') {
+            while (true) {
+              args.push(pCmp());
+              if (peek()?.t === 'SEP') next(); else break;
+            }
+          }
+          if (peek()?.t !== 'RP') throw { code: '#DEĞER!' };
+          next();
+          if (fn === 'SUM') return { k: 'val', v: expand(args).filter(isNum).reduce((a, b) => a + toNum(b), 0) };
+          if (fn === 'AVERAGE') {
+            const vs = expand(args).filter(isNum);
+            if (!vs.length) throw { code: '#SAYI/0!' };
+            return { k: 'val', v: vs.reduce((a, b) => a + toNum(b), 0) / vs.length };
+          }
+          if (fn === 'MAX') { const vs = expand(args).filter(isNum).map(toNum); return { k: 'val', v: vs.length ? Math.max(...vs) : 0 }; }
+          if (fn === 'MIN') { const vs = expand(args).filter(isNum).map(toNum); return { k: 'val', v: vs.length ? Math.min(...vs) : 0 }; }
+          if (fn === 'COUNT') return { k: 'val', v: expand(args).filter(isNum).length };
+          if (fn === 'COUNTA') return { k: 'val', v: expand(args).filter(v => String(v ?? '').trim() !== '').length };
+          if (fn === 'ROUND') { const f = Math.pow(10, Math.trunc(toNum(valOf(args[1] || { k: 'val', v: 0 })))); return { k: 'val', v: Math.round(toNum(valOf(args[0])) * f) / f }; }
+          if (fn === 'INT') return { k: 'val', v: Math.floor(toNum(valOf(args[0]))) };
+          if (fn === 'ABS') return { k: 'val', v: Math.abs(toNum(valOf(args[0]))) };
+          if (fn === 'AND') return { k: 'val', v: expand(args).every(Boolean) };
+          if (fn === 'OR') return { k: 'val', v: expand(args).some(Boolean) };
+          if (fn === 'NOT') return { k: 'val', v: !Boolean(valOf(args[0])) };
+          if (fn === 'COUNTIF') {
+            let c = 0; const crit = valOf(args[1]);
+            for (const r of args[0].refs) if (matchesCrit(getCell(r), crit)) c++;
+            return { k: 'val', v: c };
+          }
+          if (fn === 'SUMIF') {
+            const cr = args[0].refs, crit = valOf(args[1]), sr = args[2]?.refs || cr;
+            let sum = 0;
+            for (let i = 0; i < cr.length; i++) {
+              if (matchesCrit(getCell(cr[i]), crit)) { const v = getCell(sr[i] || ''); if (isNum(v)) sum += toNum(v); }
+            }
+            return { k: 'val', v: sum };
+          }
+          if (fn === 'SUMIFS') {
+            const sr = args[0].refs; let sum = 0;
+            for (let i = 0; i < sr.length; i++) {
+              let ok = true;
+              for (let p = 1; p + 1 < args.length; p += 2) {
+                if (!matchesCrit(getCell(args[p].refs[i] || ''), valOf(args[p + 1]))) { ok = false; break; }
+              }
+              if (ok && isNum(getCell(sr[i]))) sum += toNum(getCell(sr[i]));
+            }
+            return { k: 'val', v: sum };
+          }
+          if (fn === 'COUNTIFS') {
+            const len = args[0].refs.length; let c = 0;
+            for (let i = 0; i < len; i++) {
+              let ok = true;
+              for (let p = 0; p + 1 < args.length; p += 2) {
+                if (!matchesCrit(getCell(args[p].refs[i] || ''), valOf(args[p + 1]))) { ok = false; break; }
+              }
+              if (ok) c++;
+            }
+            return { k: 'val', v: c };
+          }
+          if (fn === 'VLOOKUP') {
+            const lk = String(valOf(args[0])).trim().toLowerCase(), colIdx = Math.trunc(toNum(valOf(args[2])));
+            const refs = args[1].refs, f = parseRef(refs[0]), l = parseRef(refs[refs.length - 1]);
+            for (let r = f.row; r <= l.row; r++) {
+              if (String(getCell(indexToCol(f.col) + r)).trim().toLowerCase() === lk) {
+                return { k: 'val', v: getCell(indexToCol(f.col + colIdx - 1) + r) };
+              }
+            }
+            throw { code: '#YOK' };
+          }
+          if (fn === 'XLOOKUP') {
+            const lk = String(valOf(args[0])).trim().toLowerCase(), sRefs = args[1].refs, rRefs = args[2].refs;
+            for (let i = 0; i < sRefs.length; i++) {
+              if (String(getCell(sRefs[i])).trim().toLowerCase() === lk) return { k: 'val', v: getCell(rRefs[i] || '') };
+            }
+            throw { code: '#YOK' };
+          }
+          if (fn === 'MATCH') {
+            const lk = String(valOf(args[0])).trim().toLowerCase(), sRefs = args[1].refs;
+            for (let i = 0; i < sRefs.length; i++) {
+              if (String(getCell(sRefs[i])).trim().toLowerCase() === lk) return { k: 'val', v: i + 1 };
+            }
+            throw { code: '#YOK' };
+          }
+          if (fn === 'INDEX') {
+            const rn = Math.trunc(toNum(valOf(args[1])));
+            return { k: 'val', v: getCell(args[0].refs[rn - 1] || '') };
+          }
+          if (fn === 'CONCAT') return { k: 'val', v: expand(args).map(v => String(v ?? '')).join('') };
+          if (fn === 'UPPER') return { k: 'val', v: String(valOf(args[0]) ?? '').toUpperCase() };
+          if (fn === 'LOWER') return { k: 'val', v: String(valOf(args[0]) ?? '').toLowerCase() };
+          if (fn === 'LEN') return { k: 'val', v: String(valOf(args[0]) ?? '').length };
+          if (fn === 'LEFT') return { k: 'val', v: String(valOf(args[0]) ?? '').slice(0, Math.max(0, Math.trunc(toNum(valOf(args[1] || { k: 'val', v: 1 }))))) };
+          if (fn === 'RIGHT') { const c = Math.trunc(toNum(valOf(args[1] || { k: 'val', v: 1 }))); return { k: 'val', v: c <= 0 ? '' : String(valOf(args[0]) ?? '').slice(-c) }; }
+          if (fn === 'TRIM') return { k: 'val', v: String(valOf(args[0]) ?? '').trim().replace(/\s+/g, ' ') };
+          throw { code: '#AD?' };
+        }
+        function pPri() {
+          const t = peek();
+          if (!t) throw { code: '#DEĞER!' };
+          if (t.t === 'NUM') { next(); return { k: 'val', v: Number(t.v) }; }
+          if (t.t === 'STR') { next(); return { k: 'val', v: t.v }; }
+          if (t.t === 'BOOL') { next(); return { k: 'val', v: t.v }; }
+          if (t.t === 'RNG') { next(); return { k: 'rng', refs: expandRange(t.v) }; }
+          if (t.t === 'CELL') { next(); return { k: 'val', v: getCell(parseRef(t.v).clean) }; }
+          if (t.t === 'ID') { next(); if (peek()?.t === 'LP') { next(); return callFn(t.v); } throw { code: '#AD?' }; }
+          if (t.t === 'LP') { next(); const r = pCmp(); if (peek()?.t !== 'RP') throw { code: '#DEĞER!' }; next(); return r; }
+          throw { code: '#DEĞER!' };
+        }
+        const res = valOf(pCmp());
+        return typeof res === 'boolean' ? (res ? 'DOĞRU' : 'YANLIŞ') : res;
+      }
+
+      function evaluateExercise(ex) {
+        const ans = savedAnswers[ex.id] || {};
+        const computed = {};
+        for (const [k, c] of Object.entries(ex.cells)) computed[k] = c.value;
+        const visiting = new Set();
+        function resolve(ref) {
+          const clean = ref.toUpperCase();
+          if (clean in ans) {
+            const raw = (ans[clean] || '').trim();
+            if (!raw) return '';
+            if (visiting.has(clean)) return '#DÖNGÜ!';
+            visiting.add(clean);
+            try {
+              const v = evalFormula(raw, resolve);
+              computed[clean] = v;
+              return v;
+            } catch (e) {
+              return e?.code || '#DEĞER!';
+            } finally {
+              visiting.delete(clean);
+            }
+          }
+          return clean in computed ? computed[clean] : '';
+        }
+        ex.tasks.forEach(t => {
+          if (t.cellRef in ans) computed[t.cellRef] = resolve(t.cellRef);
+        });
+        return computed;
+      }
+
+      function checkTask(ex, task, computed) {
+        const raw = ((savedAnswers[ex.id] || {})[task.cellRef] || '').trim();
+        if (!raw) return { state: 'empty', val: '', msg: 'Formül bekleniyor' };
+        const val = computed[task.cellRef] ?? '';
+        if (typeof val === 'string' && val.startsWith('#')) {
+          return { state: 'error', val, msg: 'Formül hatası (' + val + ')' };
+        }
+        let ok = false;
+        if (typeof task.expectedValue === 'number') {
+          const n = isNum(val) ? toNum(val) : NaN;
+          ok = !isNaN(n) && Math.abs(n - task.expectedValue) <= (task.tolerance || 0.01);
+        } else {
+          ok = String(val).trim().toLowerCase() === String(task.expectedValue).trim().toLowerCase();
+        }
+        if (!ok) return { state: 'error', val, msg: 'Beklenenden farklı (Sonuç: ' + val + ')' };
+        if (task.requireFormula && !raw.startsWith('=')) {
+          return { state: 'warn', val, msg: 'Değer doğru ancak "=" ile başlayan formül yazmalısınız' };
+        }
+        if (task.requireAbsoluteRef && !raw.includes('$')) {
+          return { state: 'warn', val, msg: 'Değer doğru ancak "$" ile sabit referans kullanmalısınız' };
+        }
+        return { state: 'ok', val, msg: 'Doğru Sonuç' };
+      }
+
+      let activeLevel = 'Tümü';
+
+      function updateProgress() {
+        let total = 0, done = 0;
+        EXERCISES.forEach(ex => {
+          const comp = evaluateExercise(ex);
+          ex.tasks.forEach(t => {
+            total++;
+            if (checkTask(ex, t, comp).state === 'ok') done++;
+          });
+        });
+        document.getElementById('progressText').textContent = done + ' / ' + total + ' Görev Tamamlandı';
+      }
+
+      function render() {
+        const list = document.getElementById('exerciseList');
+        list.innerHTML = '';
+        const filtered = activeLevel === 'Tümü' ? EXERCISES : EXERCISES.filter(e => e.level === activeLevel);
+
+        filtered.forEach(ex => {
+          const card = document.createElement('article');
+          card.className = 'exercise-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'exercise-meta';
+          meta.textContent = 'Alıştırma ' + String(ex.number).padStart(2, '0') + ' · ' + ex.level + ' · ' + ex.topic + ' · ' + ex.functionsUsed.join(', ');
+          card.appendChild(meta);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'exercise-title';
+          h2.textContent = ex.title;
+          card.appendChild(h2);
+
+          const desc = document.createElement('p');
+          desc.className = 'exercise-desc';
+          desc.textContent = ex.scenario;
+          card.appendChild(desc);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'sheet-wrap';
+          const table = document.createElement('table');
+          table.className = 'sheet';
+
+          const thead = document.createElement('thead');
+          const hr = document.createElement('tr');
+          const corner = document.createElement('th');
+          corner.className = 'row-num';
+          hr.appendChild(corner);
+          ex.columns.forEach(col => {
+            const th = document.createElement('th');
+            th.textContent = col;
+            hr.appendChild(th);
+          });
+          thead.appendChild(hr);
+          table.appendChild(thead);
+
+          const tbody = document.createElement('tbody');
+          const taskMap = new Map(ex.tasks.map(t => [t.cellRef, t]));
+
+          for (let r = 1; r <= ex.rowCount; r++) {
+            const tr = document.createElement('tr');
+            const rth = document.createElement('th');
+            rth.className = 'row-num';
+            rth.textContent = String(r);
+            tr.appendChild(rth);
+
+            ex.columns.forEach(col => {
+              const ref = col + r;
+              const td = document.createElement('td');
+              const task = taskMap.get(ref);
+              const cell = ex.cells[ref];
+
+              if (task) {
+                td.className = 'target-cell';
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'cell-input';
+                input.placeholder = ref + ' formülü...';
+                input.value = (savedAnswers[ex.id] || {})[ref] || '';
+                input.dataset.ex = ex.id;
+                input.dataset.ref = ref;
+                input.addEventListener('input', function () {
+                  if (!savedAnswers[ex.id]) savedAnswers[ex.id] = {};
+                  savedAnswers[ex.id][ref] = input.value;
+                  saveAnswers();
+                  refreshCard(ex, card);
+                  updateProgress();
+                });
+                td.appendChild(input);
+              } else if (cell) {
+                if (cell.isHeader) td.classList.add('cell-header');
+                if (cell.align === 'right') td.classList.add('num');
+                if (cell.align === 'center') td.classList.add('center');
+                let text = cell.value;
+                if (typeof text === 'number') {
+                  if (cell.format === 'currency') text = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(text) + ' ₺';
+                  else if (cell.format === 'percent') text = '%' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(text * 100);
+                  else text = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(text);
+                }
+                td.textContent = String(text);
+              }
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          }
+          table.appendChild(tbody);
+          wrap.appendChild(table);
+          card.appendChild(wrap);
+
+          const tasksGrid = document.createElement('div');
+          tasksGrid.className = 'tasks-grid';
+
+          ex.tasks.forEach(task => {
+            const box = document.createElement('div');
+            box.className = 'task-box';
+            box.dataset.taskRef = task.cellRef;
+
+            const head = document.createElement('div');
+            head.className = 'task-head';
+            head.innerHTML = '<span class="task-ref">Hücre ' + task.cellRef + ' · ' + escapeStr(task.label) + '</span><span class="task-status status-idle" data-status-for="' + task.cellRef + '">Bekleniyor</span>';
+            box.appendChild(head);
+
+            const p = document.createElement('p');
+            p.className = 'task-prompt';
+            p.textContent = task.prompt;
+            box.appendChild(p);
+
+            const acts = document.createElement('div');
+            acts.className = 'task-actions';
+
+            const hintBtn = document.createElement('button');
+            hintBtn.type = 'button';
+            hintBtn.className = 'mini-btn';
+            hintBtn.textContent = 'İpucu';
+            acts.appendChild(hintBtn);
+
+            let solBtn = null;
+            if (INCLUDE_SOLUTIONS) {
+              solBtn = document.createElement('button');
+              solBtn.type = 'button';
+              solBtn.className = 'mini-btn';
+              solBtn.textContent = 'Çözümü Uygula';
+              acts.appendChild(solBtn);
+            }
+            box.appendChild(acts);
+
+            const compDiv = document.createElement('div');
+            compDiv.className = 'computed-preview';
+            compDiv.dataset.compFor = task.cellRef;
+            box.appendChild(compDiv);
+
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'reveal-note';
+            noteDiv.style.display = 'none';
+            box.appendChild(noteDiv);
+
+            hintBtn.addEventListener('click', function () {
+              if (noteDiv.style.display === 'block' && noteDiv.dataset.mode === 'hint') {
+                noteDiv.style.display = 'none';
+              } else {
+                noteDiv.dataset.mode = 'hint';
+                noteDiv.textContent = 'İpucu: ' + task.hint;
+                noteDiv.style.display = 'block';
+              }
+            });
+
+            if (solBtn) {
+              solBtn.addEventListener('click', function () {
+                if (!savedAnswers[ex.id]) savedAnswers[ex.id] = {};
+                savedAnswers[ex.id][task.cellRef] = task.sampleFormulaTr;
+                saveAnswers();
+                const inp = card.querySelector('input[data-ref="' + task.cellRef + '"]');
+                if (inp) inp.value = task.sampleFormulaTr;
+                noteDiv.dataset.mode = 'sol';
+                noteDiv.textContent = 'TR: ' + task.sampleFormulaTr + '  |  EN: ' + task.sampleFormulaEn;
+                noteDiv.style.display = 'block';
+                refreshCard(ex, card);
+                updateProgress();
+              });
+            }
+
+            tasksGrid.appendChild(box);
+          });
+
+          card.appendChild(tasksGrid);
+          list.appendChild(card);
+          refreshCard(ex, card);
+        });
+        updateProgress();
+      }
+
+      function escapeStr(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      function refreshCard(ex, card) {
+        const comp = evaluateExercise(ex);
+        ex.tasks.forEach(task => {
+          const ev = checkTask(ex, task, comp);
+          const inp = card.querySelector('input[data-ref="' + task.cellRef + '"]');
+          if (inp) {
+            inp.classList.remove('is-correct', 'is-error');
+            if (ev.state === 'ok') inp.classList.add('is-correct');
+            else if (ev.state === 'error' || ev.state === 'warn') inp.classList.add('is-error');
+          }
+          const stEl = card.querySelector('[data-status-for="' + task.cellRef + '"]');
+          if (stEl) {
+            stEl.className = 'task-status ' + (ev.state === 'ok' ? 'status-ok' : ev.state === 'error' ? 'status-err' : ev.state === 'warn' ? 'status-warn' : 'status-idle');
+            stEl.textContent = ev.msg;
+          }
+          const cEl = card.querySelector('[data-comp-for="' + task.cellRef + '"]');
+          if (cEl) {
+            cEl.textContent = ev.val !== '' ? ('Hesaplanan değer: ' + ev.val) : '';
+          }
+        });
+      }
+
+      document.getElementById('levelTabs').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-level]');
+        if (!btn) return;
+        activeLevel = btn.dataset.level;
+        document.querySelectorAll('#levelTabs .tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', function () {
+        savedAnswers = {};
+        saveAnswers();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
